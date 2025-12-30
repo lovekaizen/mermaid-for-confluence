@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "confluence-mermaid-converter"
+version = "1.0.0"
+description = "Convert mermaid code blocks in Confluence pages to Mermaid for Confluence plugin format"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Mariano Bello"}
+]
+requires-python = ">=3.6"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Utilities",
+]
+keywords = ["confluence", "mermaid", "atlassian", "diagram", "converter"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mbello/confluence-mermaid-converter"
+Repository = "https://github.com/mbello/confluence-mermaid-converter"
+Issues = "https://github.com/mbello/confluence-mermaid-converter/issues"
+
+[project.scripts]
+confluence-mermaid-convert = "convert_confluence_mermaid:main"
+confluence-fetch-page = "fetch_page_body:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+python_classes = "Test*"
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "venv/*", "setup.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]
